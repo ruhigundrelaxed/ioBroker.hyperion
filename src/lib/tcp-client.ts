@@ -1,5 +1,6 @@
-import * as net from 'net';
-import { EventEmitter } from 'events';
+import * as net from 'node:net';
+import { EventEmitter } from 'node:events';
+import { nodeTimers, type TimerHandle, type Timers } from './timers';
 
 export interface TcpClientOptions {
     host: string;
@@ -7,6 +8,8 @@ export interface TcpClientOptions {
     reconnect?: boolean;
     reconnectBaseDelay?: number;
     reconnectMaxDelay?: number;
+    /** Timer functions; defaults to plain Node.js timers. */
+    timers?: Timers;
 }
 
 /**
@@ -18,7 +21,7 @@ export class TcpClient extends EventEmitter {
     private buffer = '';
     private connected = false;
     private destroyed = false;
-    private reconnectTimer: ReturnType<typeof setTimeout> | null = null;
+    private reconnectTimer: TimerHandle | null = null;
     private reconnectAttempts = 0;
 
     private host: string;
@@ -26,6 +29,7 @@ export class TcpClient extends EventEmitter {
     private reconnect: boolean;
     private reconnectBaseDelay: number;
     private reconnectMaxDelay: number;
+    private timers: Timers;
 
     constructor(options: TcpClientOptions) {
         super();
@@ -34,6 +38,7 @@ export class TcpClient extends EventEmitter {
         this.reconnect = options.reconnect !== false;
         this.reconnectBaseDelay = options.reconnectBaseDelay ?? 1000;
         this.reconnectMaxDelay = options.reconnectMaxDelay ?? 30000;
+        this.timers = options.timers ?? nodeTimers;
     }
 
     connect(): void {
@@ -73,7 +78,7 @@ export class TcpClient extends EventEmitter {
     disconnect(): void {
         this.destroyed = true;
         if (this.reconnectTimer) {
-            clearTimeout(this.reconnectTimer);
+            this.timers.clearTimeout(this.reconnectTimer);
             this.reconnectTimer = null;
         }
         this.cleanup();
@@ -113,7 +118,7 @@ export class TcpClient extends EventEmitter {
             this.reconnectMaxDelay,
         );
         this.reconnectAttempts++;
-        this.reconnectTimer = setTimeout(() => {
+        this.reconnectTimer = this.timers.setTimeout(() => {
             this.reconnectTimer = null;
             this.connect();
         }, delay);

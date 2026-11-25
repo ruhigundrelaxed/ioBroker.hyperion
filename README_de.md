@@ -26,7 +26,7 @@ Seit 1.0 ist der Adapter eine komplette Neuentwicklung in TypeScript. **Update v
 
 ## Voraussetzungen
 
-- js-controller ≥ 5, Node.js ≥ 20
+- js-controller ≥ 6.0.11, Admin ≥ 7.6.17, Node.js ≥ 22
 - Hyperion mit aktivierter JSON-API (Standard-Port 19444)
 
 ## Konfiguration
@@ -97,6 +97,12 @@ Die alten Datenpunkte werden nicht automatisch entfernt. Sobald die Skripte ange
 
 ## Changelog
 
+### 1.0.4 (2026-11-25)
+- Benötigt Node.js ≥ 22, js-controller ≥ 6.0.11 und Admin ≥ 7.6.17
+- Timer werden vom Adapter verwaltet und beim Beenden zuverlässig gestoppt
+- Einstellungsdialog: Übersetzungen für alle ioBroker-Sprachen, responsives Layout
+- Abhängigkeiten aktualisiert (`@iobroker/adapter-core` 3.4, `@iobroker/testing` 6)
+
 ### 1.0.3 (2026-11-25)
 - Einstellungen aus 0.0.x (`json_port`, `prio`) werden automatisch übernommen
 - Build: `rimraf` als Dev-Abhängigkeit ergänzt, damit `npm run build` auf einem frischen Checkout funktioniert
@@ -124,7 +130,7 @@ Die alten Datenpunkte werden nicht automatisch entfernt. Sobald die Skripte ange
 
 MIT-Lizenz — siehe [LICENSE](LICENSE).
 
-Copyright (c) 2017-2026 ruhigundrelaxed
+Copyright (c) 2017-2026 ruhigundrelaxed <11939525+ruhigundrelaxed@users.noreply.github.com>
 
 ---
 

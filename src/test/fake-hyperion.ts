@@ -1,4 +1,4 @@
-import * as net from 'net';
+import * as net from 'node:net';
 
 export type Command = Record<string, unknown>;
 /** Returns the response for a command, or undefined to stay silent. */

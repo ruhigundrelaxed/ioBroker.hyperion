@@ -1,4 +1,5 @@
-import { EventEmitter } from 'events';
+import { EventEmitter } from 'node:events';
+import { nodeTimers, type TimerHandle, type Timers } from './timers';
 import type { TcpClient } from './tcp-client';
 import type {
     HyperionProtocol,
@@ -15,7 +16,7 @@ import type {
 interface PendingRequest {
     resolve: (data: HyperionResponse) => void;
     reject: (err: Error) => void;
-    timeout: ReturnType<typeof setTimeout>;
+    timeout: TimerHandle;
 }
 
 /**
@@ -32,7 +33,12 @@ export class HyperionNg extends EventEmitter implements HyperionProtocol {
     private tanCounter = 1;
     private pending = new Map<number, PendingRequest>();
 
-    constructor(client: TcpClient, priority: number, origin: string) {
+    constructor(
+        client: TcpClient,
+        priority: number,
+        origin: string,
+        private readonly timers: Timers = nodeTimers,
+    ) {
         super();
         this.client = client;
         this.priority = priority;
@@ -48,7 +54,7 @@ export class HyperionNg extends EventEmitter implements HyperionProtocol {
         if (resp.tan !== undefined && this.pending.has(resp.tan)) {
             const req = this.pending.get(resp.tan)!;
             this.pending.delete(resp.tan);
-            clearTimeout(req.timeout);
+            this.timers.clearTimeout(req.timeout);
             req.resolve(resp);
             return;
         }
@@ -74,7 +80,7 @@ export class HyperionNg extends EventEmitter implements HyperionProtocol {
     private sendCommand(cmd: Record<string, unknown>, timeout = 10000): Promise<HyperionResponse> {
         return new Promise((resolve, reject) => {
             const tan = this.nextTan();
-            const timer = setTimeout(() => {
+            const timer = this.timers.setTimeout(() => {
                 this.pending.delete(tan);
                 reject(new Error(`Command timeout: ${cmd.command}`));
             }, timeout);
@@ -85,7 +91,7 @@ export class HyperionNg extends EventEmitter implements HyperionProtocol {
             try {
                 this.client.send(withOrigin ? { ...cmd, tan, origin: this.origin } : { ...cmd, tan });
             } catch (err) {
-                clearTimeout(timer);
+                this.timers.clearTimeout(timer);
                 this.pending.delete(tan);
                 reject(err);
             }
@@ -232,7 +238,7 @@ export class HyperionNg extends EventEmitter implements HyperionProtocol {
     destroy(): void {
         this.client.off('data', this.onData);
         for (const [, req] of this.pending) {
-            clearTimeout(req.timeout);
+            this.timers.clearTimeout(req.timeout);
             req.reject(new Error('Protocol destroyed'));
         }
         this.pending.clear();

@@ -1,24 +1,72 @@
 {
     "common": {
         "name": "hyperion",
-        "version": "1.0.3",
-        "title": "Hyperion",
+        "version": "1.0.4",
         "titleLang": {
             "en": "Hyperion",
-            "de": "Hyperion"
+            "de": "Hyperion",
+            "ru": "Hyperion",
+            "pt": "Hyperion",
+            "nl": "Hyperion",
+            "fr": "Hyperion",
+            "it": "Hyperion",
+            "es": "Hyperion",
+            "pl": "Hyperion",
+            "uk": "Hyperion",
+            "zh-cn": "Hyperion"
         },
         "news": {
+            "1.0.4": {
+                "en": "Requires Node.js 22, js-controller 6.0.11 and Admin 7.6.17 or newer; timers are managed by the adapter; translations for all languages",
+                "de": "Benötigt Node.js 22, js-controller 6.0.11 und Admin 7.6.17 oder neuer; Timer werden vom Adapter verwaltet; Übersetzungen für alle Sprachen",
+                "ru": "Требуются Node.js 22, js-controller 6.0.11 и Admin 7.6.17 или новее; таймеры управляются адаптером; переводы на все языки",
+                "pt": "Requer Node.js 22, js-controller 6.0.11 e Admin 7.6.17 ou mais recente; os temporizadores são geridos pelo adaptador; traduções para todos os idiomas",
+                "nl": "Vereist Node.js 22, js-controller 6.0.11 en Admin 7.6.17 of nieuwer; timers worden door de adapter beheerd; vertalingen voor alle talen",
+                "fr": "Nécessite Node.js 22, js-controller 6.0.11 et Admin 7.6.17 ou plus récent ; les minuteries sont gérées par l'adaptateur ; traductions pour toutes les langues",
+                "it": "Richiede Node.js 22, js-controller 6.0.11 e Admin 7.6.17 o successivi; i timer sono gestiti dall'adattatore; traduzioni per tutte le lingue",
+                "es": "Requiere Node.js 22, js-controller 6.0.11 y Admin 7.6.17 o posterior; los temporizadores los gestiona el adaptador; traducciones a todos los idiomas",
+                "pl": "Wymaga Node.js 22, js-controller 6.0.11 i Admin 7.6.17 lub nowszych; timery są zarządzane przez adapter; tłumaczenia na wszystkie języki",
+                "uk": "Потрібні Node.js 22, js-controller 6.0.11 та Admin 7.6.17 або новіші; таймерами керує адаптер; переклади всіма мовами",
+                "zh-cn": "需要 Node.js 22、js-controller 6.0.11 和 Admin 7.6.17 或更高版本；定时器由适配器管理；提供所有语言的翻译"
+            },
             "1.0.3": {
                 "en": "Settings from 0.0.x (json_port, prio) are migrated automatically; short colors like #fff accepted; requires Node.js 20 or newer; tests and CI",
-                "de": "Einstellungen aus 0.0.x (json_port, prio) werden automatisch übernommen; kurze Farben wie #fff werden akzeptiert; benötigt Node.js 20 oder neuer; Tests und CI"
+                "de": "Einstellungen aus 0.0.x (json_port, prio) werden automatisch übernommen; kurze Farben wie #fff werden akzeptiert; benötigt Node.js 20 oder neuer; Tests und CI",
+                "ru": "Настройки из 0.0.x (json_port, prio) переносятся автоматически; принимаются короткие цвета вида #fff; требуется Node.js 20 или новее; тесты и CI",
+                "pt": "As definições de 0.0.x (json_port, prio) são migradas automaticamente; cores curtas como #fff são aceites; requer Node.js 20 ou mais recente; testes e CI",
+                "nl": "Instellingen uit 0.0.x (json_port, prio) worden automatisch overgenomen; korte kleuren zoals #fff worden geaccepteerd; vereist Node.js 20 of nieuwer; tests en CI",
+                "fr": "Les paramètres de 0.0.x (json_port, prio) sont migrés automatiquement ; les couleurs courtes comme #fff sont acceptées ; nécessite Node.js 20 ou plus récent ; tests et CI",
+                "it": "Le impostazioni di 0.0.x (json_port, prio) vengono migrate automaticamente; colori brevi come #fff accettati; richiede Node.js 20 o successivo; test e CI",
+                "es": "La configuración de 0.0.x (json_port, prio) se migra automáticamente; se aceptan colores cortos como #fff; requiere Node.js 20 o posterior; pruebas y CI",
+                "pl": "Ustawienia z 0.0.x (json_port, prio) są przenoszone automatycznie; akceptowane są krótkie kolory, np. #fff; wymaga Node.js 20 lub nowszego; testy i CI",
+                "uk": "Налаштування з 0.0.x (json_port, prio) переносяться автоматично; приймаються короткі кольори на кшталт #fff; потрібен Node.js 20 або новіший; тести та CI",
+                "zh-cn": "自动迁移 0.0.x 的设置（json_port、prio）；接受 #fff 等短颜色值；需要 Node.js 20 或更高版本；测试和 CI"
             },
             "1.0.2": {
                 "en": "Select the Hyperion.ng instance to control; origin is only sent with color/effect commands",
-                "de": "Auswahl der zu steuernden Hyperion.ng-Instanz; origin wird nur noch bei Farb-/Effektbefehlen gesendet"
+                "de": "Auswahl der zu steuernden Hyperion.ng-Instanz; origin wird nur noch bei Farb-/Effektbefehlen gesendet",
+                "ru": "Выбор управляемого экземпляра Hyperion.ng; origin отправляется только с командами цвета/эффекта",
+                "pt": "Seleção da instância Hyperion.ng a controlar; origin só é enviado com comandos de cor/efeito",
+                "nl": "Keuze van de aan te sturen Hyperion.ng-instantie; origin wordt alleen nog met kleur-/effectopdrachten verzonden",
+                "fr": "Choix de l'instance Hyperion.ng à piloter ; origin n'est envoyé qu'avec les commandes de couleur/effet",
+                "it": "Selezione dell'istanza Hyperion.ng da controllare; origin viene inviato solo con i comandi colore/effetto",
+                "es": "Selección de la instancia de Hyperion.ng a controlar; origin solo se envía con comandos de color/efecto",
+                "pl": "Wybór sterowanej instancji Hyperion.ng; origin jest wysyłany tylko z poleceniami koloru/efektu",
+                "uk": "Вибір екземпляра Hyperion.ng для керування; origin надсилається лише з командами кольору/ефекту",
+                "zh-cn": "可选择要控制的 Hyperion.ng 实例；origin 仅随颜色/效果命令发送"
             },
             "1.0.0": {
                 "en": "Complete rewrite in TypeScript with Hyperion.ng support",
-                "de": "Kompletter Rewrite in TypeScript mit Hyperion.ng Unterstützung"
+                "de": "Kompletter Rewrite in TypeScript mit Hyperion.ng Unterstützung",
+                "ru": "Полностью переписан на TypeScript с поддержкой Hyperion.ng",
+                "pt": "Reescrita completa em TypeScript com suporte para Hyperion.ng",
+                "nl": "Volledig herschreven in TypeScript met ondersteuning voor Hyperion.ng",
+                "fr": "Réécriture complète en TypeScript avec prise en charge de Hyperion.ng",
+                "it": "Riscrittura completa in TypeScript con supporto per Hyperion.ng",
+                "es": "Reescritura completa en TypeScript con soporte para Hyperion.ng",
+                "pl": "Całkowicie przepisany w TypeScript z obsługą Hyperion.ng",
+                "uk": "Повністю переписаний на TypeScript з підтримкою Hyperion.ng",
+                "zh-cn": "使用 TypeScript 完全重写，支持 Hyperion.ng"
             }
         },
         "licenseInformation": {
@@ -26,11 +74,20 @@
             "license": "MIT"
         },
         "authors": [
-            "ruhigundrelaxed <martin@qvadrat.de>"
+            "ruhigundrelaxed <11939525+ruhigundrelaxed@users.noreply.github.com>"
         ],
         "desc": {
             "en": "Adapter to control Hyperion and Hyperion.ng ambient lighting",
-            "de": "Adapter zur Steuerung von Hyperion und Hyperion.ng Ambient Lighting"
+            "de": "Adapter zur Steuerung von Hyperion und Hyperion.ng Ambient Lighting",
+            "ru": "Адаптер для управления фоновой подсветкой Hyperion и Hyperion.ng",
+            "pt": "Adaptador para controlar a iluminação ambiente Hyperion e Hyperion.ng",
+            "nl": "Adapter voor het aansturen van Hyperion- en Hyperion.ng-sfeerverlichting",
+            "fr": "Adaptateur pour piloter l'éclairage d'ambiance Hyperion et Hyperion.ng",
+            "it": "Adattatore per controllare l'illuminazione ambientale Hyperion e Hyperion.ng",
+            "es": "Adaptador para controlar la iluminación ambiental Hyperion e Hyperion.ng",
+            "pl": "Adapter do sterowania oświetleniem otoczenia Hyperion i Hyperion.ng",
+            "uk": "Адаптер для керування фоновим підсвічуванням Hyperion і Hyperion.ng",
+            "zh-cn": "用于控制 Hyperion 和 Hyperion.ng 环境照明的适配器"
         },
         "platform": "Javascript/Node.js",
         "mode": "daemon",
@@ -47,16 +104,21 @@
         "dataSource": "push",
         "dependencies": [
             {
-                "js-controller": ">=5.0.0"
+                "js-controller": ">=6.0.11"
             }
         ],
-        "globalDependencies": [],
+        "globalDependencies": [
+            {
+                "admin": ">=7.6.17"
+            }
+        ],
         "keywords": [
             "hyperion",
             "hyperion.ng",
             "ambilight",
             "ambient lighting"
-        ]
+        ],
+        "nogit": true
     },
     "native": {
         "address": "127.0.0.1",
@@ -68,6 +130,9 @@
         "pollInterval": 30,
         "instance": 0
     },
+    "protectedNative": [
+        "token"
+    ],
     "objects": [],
     "instanceObjects": [
         {

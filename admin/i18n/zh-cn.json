@@ -1,0 +1,18 @@
+{
+    "address": "Hyperion 主机",
+    "addressHelp": "Hyperion 服务器的 IP 地址或主机名",
+    "port": "JSON 端口",
+    "portHelp": "JSON API 的 TCP 端口（默认：19444）",
+    "priority": "默认优先级",
+    "priorityHelp": "颜色和效果命令的默认优先级（1-999）",
+    "origin": "Origin",
+    "originHelp": "随 Hyperion.ng 命令发送的来源标识",
+    "reconnectInterval": "重连间隔（秒）",
+    "reconnectIntervalHelp": "两次重连尝试之间的秒数",
+    "token": "认证令牌（可选）",
+    "tokenHelp": "Hyperion.ng 的认证令牌（不需要时留空）",
+    "instance": "Hyperion.ng 实例",
+    "instanceHelp": "要控制的实例编号（0 = 第一个）；每次重连后重新选择",
+    "pollInterval": "Classic 轮询间隔（秒）",
+    "pollIntervalHelp": "Hyperion Classic 两次 serverinfo 查询之间的秒数"
+}

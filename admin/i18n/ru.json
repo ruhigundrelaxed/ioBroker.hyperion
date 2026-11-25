@@ -1,0 +1,18 @@
+{
+    "address": "Хост Hyperion",
+    "addressHelp": "IP-адрес или имя хоста сервера Hyperion",
+    "port": "JSON-порт",
+    "portHelp": "TCP-порт JSON API (по умолчанию: 19444)",
+    "priority": "Приоритет по умолчанию",
+    "priorityHelp": "Приоритет по умолчанию для команд цвета и эффектов (1-999)",
+    "origin": "Origin",
+    "originHelp": "Идентификатор источника, отправляемый с командами Hyperion.ng",
+    "reconnectInterval": "Интервал переподключения (с)",
+    "reconnectIntervalHelp": "Секунды между попытками переподключения",
+    "token": "Токен авторизации (необязательно)",
+    "tokenHelp": "Токен аутентификации для Hyperion.ng (оставьте пустым, если не требуется)",
+    "instance": "Экземпляр Hyperion.ng",
+    "instanceHelp": "Номер управляемого экземпляра (0 = первый); выбирается заново после каждого переподключения",
+    "pollInterval": "Интервал опроса Classic (с)",
+    "pollIntervalHelp": "Секунды между запросами serverinfo для Hyperion Classic"
+}

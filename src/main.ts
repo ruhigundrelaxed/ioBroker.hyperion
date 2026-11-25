@@ -5,6 +5,7 @@ import { HyperionClassic } from './lib/hyperion-classic';
 import { StateManager } from './lib/state-manager';
 import { HEX_COLOR, hexToRgb, hslToRgb } from './lib/color-utils';
 import { migrateLegacyNative } from './lib/config-migration';
+import type { Timers } from './lib/timers';
 import type { HyperionProtocol, HyperionConfig, ServerInfo } from './types/hyperion';
 
 class HyperionAdapter extends utils.Adapter {
@@ -13,6 +14,14 @@ class HyperionAdapter extends utils.Adapter {
     private stateManager!: StateManager;
     private hyperionConfig!: HyperionConfig;
     private currentPriority = 50;
+
+    /** Adapter timers, so js-controller clears them when the adapter stops. */
+    private readonly timers: Timers = {
+        setTimeout: (callback, ms) => this.setTimeout(callback, ms),
+        clearTimeout: (handle) => this.clearTimeout(handle as ioBroker.Timeout | undefined),
+        setInterval: (callback, ms) => this.setInterval(callback, ms),
+        clearInterval: (handle) => this.clearInterval(handle as ioBroker.Interval | undefined),
+    };
 
     public constructor(options: Partial<utils.AdapterOptions> = {}) {
         super({ ...options, name: 'hyperion' });
@@ -73,6 +82,7 @@ class HyperionAdapter extends utils.Adapter {
             reconnect: true,
             reconnectBaseDelay: this.hyperionConfig.reconnectInterval * 1000,
             reconnectMaxDelay: 30000,
+            timers: this.timers,
         });
 
         this.tcpClient.on('connect', () => this.onTcpConnect());
@@ -185,13 +195,13 @@ class HyperionAdapter extends utils.Adapter {
      */
     private detectProtocol(): Promise<{ protocol: HyperionProtocol; serverInfo: ServerInfo }> {
         return new Promise((resolve, reject) => {
-            const timeout = setTimeout(() => {
+            const timeout = this.setTimeout(() => {
                 this.tcpClient.off('data', handler);
                 reject(new Error('Protocol detection timeout'));
             }, 10000);
 
             const handler = (data: Record<string, unknown>): void => {
-                clearTimeout(timeout);
+                this.clearTimeout(timeout);
                 this.tcpClient.off('data', handler);
 
                 try {
@@ -208,6 +218,7 @@ class HyperionAdapter extends utils.Adapter {
                             this.tcpClient,
                             this.hyperionConfig.priority,
                             this.hyperionConfig.origin,
+                            this.timers,
                         );
                         // Parse server info
                         const serverInfo: ServerInfo = {
@@ -226,6 +237,7 @@ class HyperionAdapter extends utils.Adapter {
                             this.tcpClient,
                             this.hyperionConfig.priority,
                             this.hyperionConfig.pollInterval,
+                            this.timers,
                         );
                         const serverInfo: ServerInfo = {
                             serverType: 'classic',

@@ -1,0 +1,18 @@
+{
+    "address": "Hyperion-host",
+    "addressHelp": "IP-adres of hostnaam van de Hyperion-server",
+    "port": "JSON-poort",
+    "portHelp": "TCP-poort van de JSON API (standaard: 19444)",
+    "priority": "Standaardprioriteit",
+    "priorityHelp": "Standaardprioriteit voor kleur- en effectopdrachten (1-999)",
+    "origin": "Origin",
+    "originHelp": "Herkomst-ID die met Hyperion.ng-opdrachten wordt meegestuurd",
+    "reconnectInterval": "Herverbindingsinterval (s)",
+    "reconnectIntervalHelp": "Seconden tussen verbindingspogingen",
+    "token": "Auth-token (optioneel)",
+    "tokenHelp": "Authenticatietoken voor Hyperion.ng (leeg laten indien niet vereist)",
+    "instance": "Hyperion.ng-instantie",
+    "instanceHelp": "Nummer van de aan te sturen instantie (0 = eerste); wordt na elke herverbinding opnieuw gekozen",
+    "pollInterval": "Poll-interval Classic (s)",
+    "pollIntervalHelp": "Seconden tussen serverinfo-opvragingen voor Hyperion Classic"
+}

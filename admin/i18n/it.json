@@ -1,0 +1,18 @@
+{
+    "address": "Host Hyperion",
+    "addressHelp": "Indirizzo IP o nome host del server Hyperion",
+    "port": "Porta JSON",
+    "portHelp": "Porta TCP dell'API JSON (predefinita: 19444)",
+    "priority": "Priorità predefinita",
+    "priorityHelp": "Priorità predefinita per i comandi di colore ed effetto (1-999)",
+    "origin": "Origin",
+    "originHelp": "Identificativo di origine inviato con i comandi Hyperion.ng",
+    "reconnectInterval": "Intervallo di riconnessione (s)",
+    "reconnectIntervalHelp": "Secondi tra i tentativi di riconnessione",
+    "token": "Token di autenticazione (facoltativo)",
+    "tokenHelp": "Token di autenticazione per Hyperion.ng (lasciare vuoto se non richiesto)",
+    "instance": "Istanza Hyperion.ng",
+    "instanceHelp": "Numero dell'istanza da controllare (0 = prima); riselezionata dopo ogni riconnessione",
+    "pollInterval": "Intervallo di polling Classic (s)",
+    "pollIntervalHelp": "Secondi tra le richieste serverinfo per Hyperion Classic"
+}

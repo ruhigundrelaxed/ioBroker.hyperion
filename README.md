@@ -26,7 +26,7 @@ Since 1.0 the adapter is a complete rewrite in TypeScript. **Upgrading from 0.0.
 
 ## Requirements
 
-- js-controller ≥ 5, Node.js ≥ 20
+- js-controller ≥ 6.0.11, Admin ≥ 7.6.17, Node.js ≥ 22
 - Hyperion with the JSON API enabled (default port 19444)
 
 ## Configuration
@@ -97,6 +97,12 @@ The old states are not removed automatically. Once your scripts are updated, you
 
 ## Changelog
 
+### 1.0.4 (2026-11-25)
+- Requires Node.js ≥ 22, js-controller ≥ 6.0.11 and Admin ≥ 7.6.17
+- Timers are managed by the adapter and cleared reliably when it stops
+- Settings dialog: translations for all ioBroker languages, responsive layout
+- Updated dependencies (`@iobroker/adapter-core` 3.4, `@iobroker/testing` 6)
+
 ### 1.0.3 (2026-11-25)
 - Settings from 0.0.x (`json_port`, `prio`) are migrated automatically
 - Build: `rimraf` added as dev dependency, so `npm run build` works on a fresh checkout
@@ -124,7 +130,7 @@ Older versions: see the [git history](https://github.com/ruhigundrelaxed/ioBroke
 
 MIT License — see [LICENSE](LICENSE).
 
-Copyright (c) 2017-2026 ruhigundrelaxed
+Copyright (c) 2017-2026 ruhigundrelaxed <11939525+ruhigundrelaxed@users.noreply.github.com>
 
 ---
 

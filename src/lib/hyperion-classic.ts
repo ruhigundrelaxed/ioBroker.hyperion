@@ -1,4 +1,5 @@
-import { EventEmitter } from 'events';
+import { EventEmitter } from 'node:events';
+import { nodeTimers, type TimerHandle, type Timers } from './timers';
 import type { TcpClient } from './tcp-client';
 import type {
     HyperionProtocol,
@@ -18,15 +19,20 @@ export class HyperionClassic extends EventEmitter implements HyperionProtocol {
 
     private client: TcpClient;
     private priority: number;
-    private pollTimer: ReturnType<typeof setInterval> | null = null;
+    private pollTimer: TimerHandle | null = null;
     private pollInterval: number;
     private responseQueue: Array<{
         resolve: (data: HyperionResponse) => void;
         reject: (err: Error) => void;
-        timeout: ReturnType<typeof setTimeout>;
+        timeout: TimerHandle;
     }> = [];
 
-    constructor(client: TcpClient, priority: number, pollInterval: number) {
+    constructor(
+        client: TcpClient,
+        priority: number,
+        pollInterval: number,
+        private readonly timers: Timers = nodeTimers,
+    ) {
         super();
         this.client = client;
         this.priority = priority;
@@ -38,14 +44,14 @@ export class HyperionClassic extends EventEmitter implements HyperionProtocol {
     private onData(data: Record<string, unknown>): void {
         const pending = this.responseQueue.shift();
         if (pending) {
-            clearTimeout(pending.timeout);
+            this.timers.clearTimeout(pending.timeout);
             pending.resolve(data as unknown as HyperionResponse);
         }
     }
 
     private sendCommand(cmd: Record<string, unknown>): Promise<HyperionResponse> {
         return new Promise((resolve, reject) => {
-            const timeout = setTimeout(() => {
+            const timeout = this.timers.setTimeout(() => {
                 const idx = this.responseQueue.findIndex((e) => e.resolve === resolve);
                 if (idx >= 0) this.responseQueue.splice(idx, 1);
                 reject(new Error('Command timeout'));
@@ -54,7 +60,7 @@ export class HyperionClassic extends EventEmitter implements HyperionProtocol {
             try {
                 this.client.send(cmd);
             } catch (err) {
-                clearTimeout(timeout);
+                this.timers.clearTimeout(timeout);
                 this.responseQueue.pop();
                 reject(err);
             }
@@ -127,7 +133,7 @@ export class HyperionClassic extends EventEmitter implements HyperionProtocol {
 
     startPolling(): void {
         this.stopPolling();
-        this.pollTimer = setInterval(async () => {
+        this.pollTimer = this.timers.setInterval(async () => {
             try {
                 const info = await this.getServerInfo();
                 this.emit('update', 'serverinfo', info);
@@ -139,7 +145,7 @@ export class HyperionClassic extends EventEmitter implements HyperionProtocol {
 
     stopPolling(): void {
         if (this.pollTimer) {
-            clearInterval(this.pollTimer);
+            this.timers.clearInterval(this.pollTimer);
             this.pollTimer = null;
         }
     }
@@ -148,7 +154,7 @@ export class HyperionClassic extends EventEmitter implements HyperionProtocol {
         this.stopPolling();
         this.client.off('data', this.onData);
         for (const pending of this.responseQueue) {
-            clearTimeout(pending.timeout);
+            this.timers.clearTimeout(pending.timeout);
             pending.reject(new Error('Protocol destroyed'));
         }
         this.responseQueue = [];
