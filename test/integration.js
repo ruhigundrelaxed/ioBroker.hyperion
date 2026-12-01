@@ -41,6 +41,9 @@ async function waitForState(harness, id, predicate, timeoutMs = 20000) {
 // Without additional tests this only checks that the adapter starts and keeps running,
 // which here also covers the case "no Hyperion reachable" (default 127.0.0.1:19444).
 tests.integration(path.join(__dirname, '..'), {
+    // Test against the current stable js-controller. The "dev" build (8.0 beta) no longer
+    // creates iobroker.json on install, which @iobroker/testing 6.3 relies on.
+    controllerVersion: 'latest',
     defineAdditionalTests({ suite }) {
         suite('against a Hyperion.ng server', (getHarness) => {
             let harness;
